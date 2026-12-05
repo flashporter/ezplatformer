@@ -1,0 +1,18 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "ezplatformer",
+  "title": "EZPlatformer",
+  "description": "Collect the coins and reach the exit",
+  "author": "Adam Atomic / FlashPorter",
+  "original_repo": "AdamAtomic/EZPlatformer",
+  "asset_root": "original/src",
+  "3ds": {
+    "keys": [
+      ["LEFT", 37, null, null],
+      ["RIGHT", 39, null, null],
+      ["A", 32, null, null],
+      ["B", 32, null, null],
+      ["UP", 32, null, null]
+    ]
+  }
+}

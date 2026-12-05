@@ -1,0 +1,9 @@
+# EZPlatformer smoke test: run right, jump, run left
+20 btn RIGHT down
+60 btn A down
+62 btn A up
+120 btn RIGHT up
+130 btn LEFT down
+200 btn A down
+202 btn A up
+330 btn LEFT up
