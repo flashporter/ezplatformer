@@ -1,7 +1,7 @@
 /* PlayState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
-static const Number _table1[1200] = {
+static const Number _table2[1200] = {
 	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 	1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1,
@@ -116,7 +116,7 @@ void PlayState_create(PlayState *self)
 	/* Set the background color to light gray (0xAARRGGBB) */
 	FlxG_set_bgColor(0xffaaaaaau);
 	/* Design your platformer level with 1s and 0s (at 40x30 to fill 320x240 screen) */
-	data = List_ofNums(_table1, 1200);
+	data = List_ofNums(_table2, 1200);
 	/* Create a new tilemap using our level data */
 	AS3_STORE_WB(FlxTilemap *, self->level, FlxTilemap_new());
 	_t1 = ((FlxTilemap_inited ? (void)0 : FlxTilemap_static_init()), FlxTilemap_arrayToCSV(data, 40, false)), FlxTilemap_loadMap((FlxTilemap *)self->level, _t1, FlxTilemap_ImgAuto, 0, 0, FlxTilemap_AUTO, 0, 1, 1);
