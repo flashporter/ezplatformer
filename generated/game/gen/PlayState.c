@@ -118,16 +118,16 @@ void PlayState_create(PlayState *self)
 	/* Design your platformer level with 1s and 0s (at 40x30 to fill 320x240 screen) */
 	data = List_ofNums(_table2, 1200);
 	/* Create a new tilemap using our level data */
-	AS3_STORE_WB(FlxTilemap *, self->level, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->level, FlxTilemap_new());
 	_t1 = ((FlxTilemap_inited ? (void)0 : FlxTilemap_static_init()), FlxTilemap_arrayToCSV(data, 40, false)), FlxTilemap_loadMap((FlxTilemap *)self->level, _t1, FlxTilemap_ImgAuto, 0, 0, FlxTilemap_AUTO, 0, 1, 1);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->level);
 	/* Create the level exit, a dark gray box that is hidden at first */
-	AS3_STORE_WB(FlxSprite *, self->exit_, FlxSprite_new((((Number)35 * 8) + 1), ((Number)25 * 8), NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->exit_, FlxSprite_new((((Number)35 * 8) + 1), ((Number)25 * 8), NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->exit_, 14, 16, 0xff3f3f3fu, false, NULL);
 	AS3_NN(FlxSprite *, self->exit_)->exists = false;
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->exit_);
 	/* Create coins to collect (see createCoin() function below for more info) */
-	AS3_STORE_WB(FlxGroup *, self->coins, FlxGroup_new(0));
+	AS3_STORE_FIELD(FlxGroup *, self, self->coins, FlxGroup_new(0));
 	/* Top left coins */
 	PlayState_createCoin((PlayState *)self, 18, 4);
 	PlayState_createCoin((PlayState *)self, 12, 4);
@@ -174,18 +174,18 @@ void PlayState_create(PlayState *self)
 	PlayState_createCoin((PlayState *)self, 30, 26);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->coins);
 	/* Create player (a red box) */
-	AS3_STORE_WB(FlxSprite *, self->player, FlxSprite_new((((Number)FlxG_width / 2) - 5), 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->player, FlxSprite_new((((Number)FlxG_width / 2) - 5), 0, NULL));
 	FlxSprite_makeGraphic((FlxSprite *)self->player, 10, 12, 0xffaa1111u, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->player)->maxVelocity)->x = 80;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->player)->maxVelocity)->y = 200;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->player)->acceleration)->y = 200;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->player)->drag)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->player)->maxVelocity)->x * 4);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->player);
-	AS3_STORE_WB(FlxText *, self->score, FlxText_new(2, 2, 80, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->score, FlxText_new(2, 2, 80, NULL, true));
 	FlxText_set_shadow(self->score, 0xff000000u);
 	FlxText_set_text(self->score, AS3_CAT("SCORE: ", as3_num_str((((Number)(FlxGroup_countDead((FlxGroup *)self->coins)) * 100)))));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->score);
-	AS3_STORE_WB(FlxText *, self->status, FlxText_new((Number)(((int64_t)((int64_t)FlxG_width - 160) - 2)), 2, 160, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->status, FlxText_new((Number)(((int64_t)((int64_t)FlxG_width - 160) - 2)), 2, 160, NULL, true));
 	FlxText_set_shadow(self->status, 0xff000000u);
 	FlxText_set_alignment(self->status, "right");
 	switch (FlxG_score) {
