@@ -21,6 +21,7 @@ static const GameVT EZPlatformer_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef EZPlatformer_gcRefs[] = {
 	{(uint16_t)offsetof(EZPlatformer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(EZPlatformer, scale9Grid), 0},
 	{(uint16_t)offsetof(EZPlatformer, _cacheBd), 0},
-	{(uint16_t)offsetof(EZPlatformer, _cacheM), 0},
 	{(uint16_t)offsetof(EZPlatformer, _ct), 0},
 	{(uint16_t)offsetof(EZPlatformer, focusRect), 1},
 	{(uint16_t)offsetof(EZPlatformer, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class EZPlatformer_class = {
 	"EZPlatformer", &FlxGame_class, (void *(*)(void))EZPlatformer_new,
 	.gvt = &EZPlatformer_gvt,
 	.gcRefs = EZPlatformer_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 EZPlatformer *EZPlatformer_new(void)
