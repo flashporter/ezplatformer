@@ -14,6 +14,8 @@ static const GameVT EZPlatformer_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT EZPlatformer_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef EZPlatformer_gcRefs[] = {
+	{(uint16_t)offsetof(EZPlatformer, _listeners), 1},
+	{(uint16_t)offsetof(EZPlatformer, _dispatchTarget), 1},
+	{(uint16_t)offsetof(EZPlatformer, name), 0},
+	{(uint16_t)offsetof(EZPlatformer, _mask), 0},
+	{(uint16_t)offsetof(EZPlatformer, _maskOwner), 0},
+	{(uint16_t)offsetof(EZPlatformer, _parent), 0},
+	{(uint16_t)offsetof(EZPlatformer, loadedBy), 0},
+	{(uint16_t)offsetof(EZPlatformer, blendMode), 0},
+	{(uint16_t)offsetof(EZPlatformer, filters), 0},
+	{(uint16_t)offsetof(EZPlatformer, scrollRect), 0},
+	{(uint16_t)offsetof(EZPlatformer, opaqueBackground), 1},
+	{(uint16_t)offsetof(EZPlatformer, accessibilityProperties), 1},
+	{(uint16_t)offsetof(EZPlatformer, scale9Grid), 0},
+	{(uint16_t)offsetof(EZPlatformer, _cacheBd), 0},
+	{(uint16_t)offsetof(EZPlatformer, _cacheM), 0},
+	{(uint16_t)offsetof(EZPlatformer, _ct), 0},
+	{(uint16_t)offsetof(EZPlatformer, focusRect), 1},
+	{(uint16_t)offsetof(EZPlatformer, contextMenu), 1},
+	{(uint16_t)offsetof(EZPlatformer, _children), 0},
+	{(uint16_t)offsetof(EZPlatformer, hitArea), 0},
+	{(uint16_t)offsetof(EZPlatformer, soundTransform), 1},
+	{(uint16_t)offsetof(EZPlatformer, _graphics), 0},
+	{(uint16_t)offsetof(EZPlatformer, _state), 0},
+	{(uint16_t)offsetof(EZPlatformer, _mouse), 0},
+	{(uint16_t)offsetof(EZPlatformer, _iState), 0},
+	{(uint16_t)offsetof(EZPlatformer, _requestedState), 0},
+	{(uint16_t)offsetof(EZPlatformer, _focus), 0},
+	{(uint16_t)offsetof(EZPlatformer, _soundTray), 0},
+	{(uint16_t)offsetof(EZPlatformer, _soundTrayBars), 0},
+	{(uint16_t)offsetof(EZPlatformer, _debugger), 0},
+	{(uint16_t)offsetof(EZPlatformer, _replay), 0},
+	{(uint16_t)offsetof(EZPlatformer, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(EZPlatformer, _replayCallback), 1},
+};
 const As3Class EZPlatformer_class = {
 	"EZPlatformer", &FlxGame_class, (void *(*)(void))EZPlatformer_new,
 	.gvt = &EZPlatformer_gvt,
+	.gcRefs = EZPlatformer_gcRefs,
+	.gcRefCount = 33,
 };
 
 EZPlatformer *EZPlatformer_new(void)
 {
 	if (!EZPlatformer_inited)
 		EZPlatformer_static_init();
-	EZPlatformer *self = as3_alloc_obj(sizeof *self);
+	EZPlatformer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EZPlatformer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
