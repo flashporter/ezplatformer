@@ -125,6 +125,8 @@ void PlayState_create(PlayState *self)
 {
 	As3List *data = NULL;
 	const char *_t1;
+	FlxText *_t2;
+	const char *_t3;
 	AS3_SELF(self);
 	/* Set the background color to light gray (0xAARRGGBB) */
 	FlxG_set_bgColor(0xffaaaaaau);
@@ -196,7 +198,7 @@ void PlayState_create(PlayState *self)
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->player);
 	AS3_STORE_FIELD(FlxText *, self, self->score, FlxText_new(2, 2, 80, NULL, true));
 	FlxText_set_shadow(self->score, 0xff000000u);
-	FlxText_set_text(self->score, AS3_CAT("SCORE: ", as3_num_str((((Number)(FlxGroup_countDead((FlxGroup *)self->coins)) * 100)))));
+	_t2 = self->score, FlxText_set_text(_t2, (_t3 = AS3_CAT("SCORE: ", as3_num_str((((Number)(FlxGroup_countDead((FlxGroup *)self->coins)) * 100))))));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->score);
 	AS3_STORE_FIELD(FlxText *, self, self->status, FlxText_new((Number)(((int64_t)((int64_t)FlxG_width - 160) - 2)), 2, 160, NULL, true));
 	FlxText_set_shadow(self->status, 0xff000000u);
@@ -256,9 +258,11 @@ void PlayState_update(PlayState *self)
 /* Called whenever the player touches a coin */
 void PlayState_getCoin(PlayState *self, FlxSprite *Coin, FlxSprite *Player)
 {
+	FlxText *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	V_FlxBasic_kill(Coin);
-	FlxText_set_text(self->score, AS3_CAT("SCORE: ", as3_num_str((((Number)(FlxGroup_countDead((FlxGroup *)self->coins)) * 100)))));
+	_t1 = self->score, FlxText_set_text(_t1, (_t2 = AS3_CAT("SCORE: ", as3_num_str((((Number)(FlxGroup_countDead((FlxGroup *)self->coins)) * 100))))));
 	if (FlxGroup_countLiving((FlxGroup *)self->coins) == 0) {
 		FlxText_set_text(self->status, "Find the exit.");
 		AS3_NN(FlxSprite *, self->exit_)->exists = true;
