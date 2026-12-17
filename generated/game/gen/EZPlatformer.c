@@ -43,6 +43,7 @@ static const As3GcRef EZPlatformer_gcRefs[] = {
 	{(uint16_t)offsetof(EZPlatformer, opaqueBackground), 1},
 	{(uint16_t)offsetof(EZPlatformer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(EZPlatformer, scale9Grid), 0},
+	{(uint16_t)offsetof(EZPlatformer, _clipBd), 0},
 	{(uint16_t)offsetof(EZPlatformer, _cacheBd), 0},
 	{(uint16_t)offsetof(EZPlatformer, _ct), 0},
 	{(uint16_t)offsetof(EZPlatformer, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class EZPlatformer_class = {
 	"EZPlatformer", &FlxGame_class, (void *(*)(void))EZPlatformer_new,
 	.gvt = &EZPlatformer_gvt,
 	.gcRefs = EZPlatformer_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 EZPlatformer *EZPlatformer_new(void)
